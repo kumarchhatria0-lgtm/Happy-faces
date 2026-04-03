@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: black;
+  color: white;
+  overflow-x: hidden;
+}
+
+.hidden { display: none; }
+
+button {
+  padding: 10px 20px;
+  margin: 15px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Countdown */
+#countdown {
+  font-size: 80px;
+  margin-top: 40vh;
+}
+
+/* Fade animation */
+.fade {
+  animation: fadeIn 2s;
+}
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+
+/* Cake */
+.cake {
+  font-size: 100px;
+}
+
+/* Balloons */
+.balloon {
+  font-size: 40px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  overflow-x: auto;
+}
+.cards img {
+  width: 200px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+/* Book style */
+.book {
+  width: 80%;
+  margin: auto;
+  padding: 20px;
+  background: #f5e6cc;
+  color: black;
+  border-radius: 10px;
+  font-family: serif;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- COUNTDOWN -->
+<div id="countdown">3</div>
+
+<!-- MESSAGE -->
+<div id="msg1" class="hidden fade">
+  <h2>A cutiepie was born today, 19 years ago ❤️</h2>
+  <h3>Yes, it's you! 😊</h3>
+  <p>A little surprise awaits...</p>
+  <button onclick="showCake()">Surprise 🎁</button>
+</div>
+
+<!-- CAKE -->
+<div id="cakeSection" class="hidden fade">
+  <div class="cake">🎂</div>
+  <button onclick="decorate()">Decorate 🎨</button>
+</div>
+
+<!-- LIGHT CANDLE -->
+<div id="candleSection" class="hidden fade">
+  <button onclick="lightCandle()">Light Candle 🕯️</button>
+</div>
+
+<!-- BALLOONS -->
+<div id="balloonSection" class="hidden fade">
+  <h2>🎈🎈🎈🎈</h2>
+  <p>Pop all 4 balloons</p>
+  <div id="balloons">
+    <span class="balloon" onclick="pop(this)">🎈</span>
+    <span class="balloon" onclick="pop(this)">🎈</span>
+    <span class="balloon" onclick="pop(this)">🎈</span>
+    <span class="balloon" onclick="pop(this)">🎈</span>
+  </div>
+</div>
+
+<!-- MEMORIES -->
+<div id="memorySection" class="hidden fade">
+  <h2>Some Sweet Memories</h2>
+  <p>(Swipe the cards)</p>
+
+  <div class="cards">
+    <!-- ADD YOUR IMAGES HERE -->
+    <img src="img1.jpg">
+    <img src="img2.jpg">
+    <img src="img3.jpg">
+  </div>
+
+  <button onclick="showFinal()">Open My Msg 💌</button>
+</div>
+
+<!-- FINAL MESSAGE -->
+<div id="finalSection" class="hidden fade">
+  <div class="book">
+    <h2>Happy Birthday Butki ❤️</h2>
+    <p>
+      You are truly special to me 😊<br><br>
+      I hope your life is filled with happiness, love and success ✨<br><br>
+      Stay the same beautiful soul always 💖
+    </p>
+  </div>
+</div>
+
+<script>
+
+/* COUNTDOWN */
+let count = 3;
+let cd = document.getElementById("countdown");
+
+let interval = setInterval(() => {
+  count--;
+  cd.innerText = count;
+  if(count === 0){
+    clearInterval(interval);
+    setTimeout(()=>{
+      cd.style.display="none";
+      document.getElementById("msg1").classList.remove("hidden");
+    },1000);
+  }
+},1000);
+
+/* FLOW FUNCTIONS */
+function showCake(){
+  document.getElementById("msg1").style.display="none";
+  document.getElementById("cakeSection").classList.remove("hidden");
+}
+
+function decorate(){
+  document.body.style.background="linear-gradient(pink, purple)";
+  document.getElementById("candleSection").classList.remove("hidden");
+}
+
+function lightCandle(){
+  alert("Candles are lit 🕯️✨");
+  let text = document.createElement("h1");
+  text.innerText="Happy Birthday Butki ❤️";
+  text.className="fade";
+  document.body.appendChild(text);
+
+  document.getElementById("balloonSection").classList.remove("hidden");
+}
+
+/* BALLOONS */
+let popped = 0;
+
+function pop(el){
+  el.innerText="💥";
+  el.onclick=null;
+  popped++;
+
+  if(popped===4){
+    document.getElementById("balloons").innerHTML="<h2>You are a cutie ❤️</h2>";
+    let btn=document.createElement("button");
+    btn.innerText="Next ➡️";
+    btn.onclick=()=>{
+      document.getElementById("balloonSection").style.display="none";
+      document.getElementById("memorySection").classList.remove("hidden");
+    };
+    document.getElementById("balloonSection").appendChild(btn);
+  }
+}
+
+function showFinal(){
+  document.getElementById("memorySection").style.display="none";
+  document.getElementById("finalSection").classList.remove("hidden");
+}
+
+</script>
+
+</body>
+</html>
